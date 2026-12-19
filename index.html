@@ -79,6 +79,20 @@
         color: #ececee;
       }
       html[data-theme="dark"] .boot-loading { color: #9ba0a6; }
+      /* ライト／ダーク切り替えは一瞬でなく0.8秒かけてだんだん色を変える
+         （theme.css 側の色の変数の transition と同じ速さ。ここの
+         html/body/ルートの背景色は変数でなく直接書いてあるので、
+         こちらにも transition が要る） */
+      html, body, [data-generated-space-root], .boot-loading {
+        transition:
+          background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+          color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html, body, [data-generated-space-root], .boot-loading {
+          transition: none;
+        }
+      }
       @media (prefers-color-scheme: dark) {
         html:not([data-theme="light"]) {
           color-scheme: dark;
@@ -92,8 +106,8 @@
         html:not([data-theme="light"]) .boot-loading { color: #9ba0a6; }
       }
     </style>
-    <link rel="stylesheet" href="./assets/main-zt3zp5tk.css" />
-    <script src="./assets/main-m5kzm6db.js" type="module"></script>
+    <link rel="stylesheet" href="./assets/main-2x7n1aw6.css" />
+    <script src="./assets/main-3qkc03sj.js" type="module"></script>
   </head>
   <body>
     <div data-generated-space-root=""><p class="boot-loading">読み込み中…</p></div>
