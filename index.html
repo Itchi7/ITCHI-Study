@@ -10,15 +10,44 @@
          lives outside the space's routes and fails auth. -->
     <link rel="icon" href="data:," />
     <title>日能研 全国公開模試 復習問題</title>
+    <!-- 見た目（自動／ライト／ダーク）の保存値を、最初の描画の前に
+         html の data-theme へ付ける。保存の正はアプリの設定（localStorage）で、
+         ここで読む値はちらつき防止のキャッシュ
+         （アプリ側が設定と同期して書き直す）。 -->
+    <script>
+      (function () {
+        var mode = "auto";
+        try {
+          var saved = localStorage.getItem("itchi-study-theme");
+          if (saved === "light" || saved === "dark" || saved === "auto") {
+            mode = saved;
+          }
+        } catch (e) {}
+        document.documentElement.dataset.theme = mode;
+        var dark =
+          mode === "dark" ||
+          (mode === "auto" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) {
+          metas[i].setAttribute("content", dark ? "#131315" : "#f7f7f5");
+        }
+      })();
+    </script>
     <!-- 起動直後の見た目対策：JS/CSSバンドルが届く前（最初のフレーム）
          から、現行デザインの背景色・文字色・フォントで塗っておく。
          テーマ適用前の素のHTMLや旧デザインの色が一瞬見えるのを防ぐ。
-         色は client/src/theme.css の --bg / --text / --dim と同じ値。 -->
+         色は client/src/theme.css の --bg / --text / --dim と同じ値。
+         ダークになる条件も theme.css と同じ（data-theme="dark"、
+         または自動で端末がダークのとき）。 -->
     <style>
       html {
-        color-scheme: light dark;
+        color-scheme: light;
         background: #f7f7f5;
         color: #22252b;
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
       }
       body {
         background: #f7f7f5;
@@ -43,18 +72,28 @@
         font-weight: 700;
         color: #6d7278;
       }
+      html[data-theme="dark"],
+      html[data-theme="dark"] body,
+      html[data-theme="dark"] [data-generated-space-root] {
+        background: #131315;
+        color: #ececee;
+      }
+      html[data-theme="dark"] .boot-loading { color: #9ba0a6; }
       @media (prefers-color-scheme: dark) {
-        html,
-        body,
-        [data-generated-space-root] {
+        html:not([data-theme="light"]) {
+          color-scheme: dark;
+        }
+        html:not([data-theme="light"]),
+        html:not([data-theme="light"]) body,
+        html:not([data-theme="light"]) [data-generated-space-root] {
           background: #131315;
           color: #ececee;
         }
-        .boot-loading { color: #9ba0a6; }
+        html:not([data-theme="light"]) .boot-loading { color: #9ba0a6; }
       }
     </style>
-    <link rel="stylesheet" href="./assets/main-8ap2smnt.css" />
-    <script src="./assets/main-1gay7v94.js" type="module"></script>
+    <link rel="stylesheet" href="./assets/main-zt3zp5tk.css" />
+    <script src="./assets/main-m5kzm6db.js" type="module"></script>
   </head>
   <body>
     <div data-generated-space-root=""><p class="boot-loading">読み込み中…</p></div>
